@@ -15,7 +15,7 @@ SKILL_SRC="skills/kermit"
 # Every top-level ref SKILL.md loads. Keep in sync with the repo's skills/kermit/refs/
 # dir — a curl-piped install can't list the repo, so a missing entry ships a broken skill.
 # The same rule applies to AGENTS_FILES below and the repo's skills/kermit/agents/ dir.
-REFS=("protocol-init.md" "protocol-commit.md" "protocol-pr.md" "protocol-release.md" "protocol-changelog-sync.md" "protocol-subagent.md" "template-release.md" "changelog-protocol.md" "changelog-reset.md")
+REFS=("protocol-init.md" "template-commit.md")
 AGENTS_FILES=("openai.yaml" "kermit-agent.toml")   # Codex adapter files under agents/
 
 # Which harness(es) to install for. --claude stays the default so existing

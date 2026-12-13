@@ -2,6 +2,23 @@
 
 All notable changes to this project will be documented here.
 
+## 2026-12-14
+
+### [40] — BREAKING: kermit becomes a commit style rule, not a commit tool
+
+Kermit now only decides how a commit reads: a plain-English summary for people,
+file-by-file detail for agents, linked to the spec being worked on. This is phase 1
+of the v4 plan; the old approval questions, pushing, pull-request and release modes
+are gone.
+
+Spec: kermit-v4.0.0 (.nxtup/in progress/kermit-v4.0.0.md)
+
+- `skills/kermit/SKILL.md`: rewritten as a style rule — bare `/kermit` commits staged changes and never pushes or asks; `--init` is the only flag; triggers on any commit
+- `skills/kermit/refs/template-commit.md`: new — two-layer template for commit and changelog, spec lookup order, `Spec:` trailer, exemplars
+- `skills/kermit/refs/`: removed `changelog-protocol.md`, `protocol-commit.md`, `protocol-pr.md`, `protocol-release.md`, `protocol-changelog-sync.md`, `protocol-subagent.md`, `template-release.md`, `changelog-reset.md`
+- `install.sh`: `REFS` list is now `protocol-init.md` and `template-commit.md`
+- Follow-up: `agents/`, `pref.json`, `state.json` and the Codex install options still ship until phase 3
+
 ## 2026-10-17
 
 ### [39] — Release reminder on merge to main retired; `--init` cleans up the old hook
