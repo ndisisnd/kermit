@@ -4,6 +4,20 @@ All notable changes to this project will be documented here.
 
 ## 2026-12-14
 
+### [41] — Set up kermit in one step, with no questions
+
+Running kermit's setup now does everything in one pass without asking anything:
+it creates the changelog, adds a standing "every commit follows kermit" rule to the
+project's instructions file, and clears out leftovers from the old version. This is
+phase 2 of the v4 plan.
+
+Spec: kermit-v4.0.0 (.nxtup/in progress/kermit-v4.0.0.md)
+
+- `skills/kermit/refs/protocol-init.md`: rewritten — no questions and no commit; creates `CHANGELOG.md` if absent
+  - adds the `<!-- kermit -->` standing-instruction block to `CLAUDE.md` (created if absent) and to `AGENTS.md` only if it exists; refreshes the block in place on re-run
+  - removes v3 leftovers: `.claude/kermit/` and `.codex/kermit/`, their `.gitignore` lines, and `kermit-merge-guard.sh` / `commit_cl_cache` hooks in `.claude/settings*.json`
+  - safe to re-run: reports "nothing to do" when already set up
+
 ### [40] — BREAKING: kermit becomes a commit style rule, not a commit tool
 
 Kermit now only decides how a commit reads: a plain-English summary for people,
