@@ -4,6 +4,23 @@ All notable changes to this project will be documented here.
 
 ## 2026-12-14
 
+### [42] — BREAKING: kermit installs for Claude Code only, from one script
+
+Kermit now has a single way in: the install script, for Claude Code. The npm
+package, the Codex support files and the leftover settings and hooks from the old
+version are gone, so there is less to keep in step. This is phase 3 of the v4 plan.
+
+Spec: kermit-v4.0.0 (.nxtup/in progress/kermit-v4.0.0.md)
+
+- `install.sh`: Claude Code only — `--codex` / `--all`, `AGENTS_FILES` and the `pref.json` / `state.json` template fetches removed; closing message describes v4 and the upgrade path
+- `bin/kermit.js`, `package.json`: removed — npm package dropped
+- `skills/kermit/agents/`: removed — Codex adapter files
+- `skills/kermit/pref.json`, `skills/kermit/state.json`: removed — settings and counter templates
+- `.claude/settings.json`: removed — only held the old `commit_cl_cache` changelog hooks
+- `.github/workflows/ci.yml`: dropped the npm-files and Codex-adapter checks; `package.json` and `bin/**` removed from the trigger paths
+- `skills/kermit/SKILL.md`, `skills/kermit/refs/template-commit.md`: breaking-change footer is now `BREAKING-CHANGE:` — a space in the name stopped git reading the `Spec:` trailer
+- `.gitignore`: ignore `.nxtup/` plan files
+
 ### [41] — Set up kermit in one step, with no questions
 
 Running kermit's setup now does everything in one pass without asking anything:

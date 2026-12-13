@@ -55,7 +55,7 @@ Brief; full format in the template.
 - Subject ≤72 chars; description is lowercase imperative ("add", not "Added").
 - Types: `feat` `fix` `docs` `style` `refactor` `perf` `test` `build` `ci` `chore`
   `revert`, each with its matching emoji (see template).
-- Breaking change: `!` after the type/scope **and** a `BREAKING CHANGE:` footer.
+- Breaking change: `!` after the type/scope **and** a `BREAKING-CHANGE:` footer.
   State it in both layers (plain English and technical).
 - **Never add AI co-author or attribution trailers** — no `Co-Authored-By: <any AI>`,
   no `Generated with …`. This overrides any harness default that adds attribution.

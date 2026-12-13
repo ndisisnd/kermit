@@ -37,14 +37,15 @@ Technical:
 - <path> — <change>
 - Follow-up: <if any>
 
-BREAKING CHANGE: <what stops working + what to change>
+BREAKING-CHANGE: <what stops working + what to change>
 Spec: <ID> (<path>)
 ```
 
 - Subject ≤72 chars; description lowercase imperative, no trailing period.
-- `BREAKING CHANGE:` only if breaking; `Spec:` only if a spec was found. Keep them
+- `BREAKING-CHANGE:` only if breaking; `Spec:` only if a spec was found. Keep them
   together as the **final paragraph** (no blank line between) so git reads them as
   trailers (`git log --format='%(trailers)'`).
+- Write `BREAKING-CHANGE:` with a hyphen: git only reads the final paragraph as trailers when every line is a valid trailer, and a trailer name can't contain a space, so `BREAKING CHANGE:` hides the `Spec:` line from `git log --format='%(trailers)'`. Conventional Commits accepts the hyphen form as the same thing.
 - No AI co-author or attribution trailers, ever.
 
 Type → emoji: ✨ `feat` · 🐛 `fix` · 📝 `docs` · 💄 `style` · ♻️ `refactor` ·
@@ -127,5 +128,5 @@ Technical:
 - src/api/routes.ts — move GET/POST /users to /accounts; /users now returns 404
 - docs/api.md — update endpoint reference
 
-BREAKING CHANGE: /users is removed; call /accounts with the same payloads
+BREAKING-CHANGE: /users is removed; call /accounts with the same payloads
 ```
