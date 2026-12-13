@@ -2,6 +2,9 @@
 
 What's new for you, release by release.
 
+> [!NOTE]
+> From v4.0.0, kermit no longer writes release notes. This file is kept as the history up to v3.3.0. For later changes, see [CHANGELOG.md](CHANGELOG.md) and the git tags.
+
 ## v3.3.0 — 2026-10-17
 
 > kermit no longer interrupts merges to main with a release-notes reminder. Run `/kermit --release` whenever you want notes.

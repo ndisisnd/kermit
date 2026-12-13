@@ -4,6 +4,19 @@ All notable changes to this project will be documented here.
 
 ## 2026-12-14
 
+### [43] — The docs now describe kermit as a commit style rule
+
+The README and the agent-facing summary now explain what kermit v4 does, how to
+set it up, what a commit looks like and how to upgrade from v3, without the removed
+features. The old release notes stay as history. This is phase 4 of the v4 plan.
+
+Spec: kermit-v4.0.0 (.nxtup/in progress/kermit-v4.0.0.md)
+
+- `README.md`: rewritten for v4 — what and why, install, `--init`, one example commit and changelog entry with a `Spec:` line, spec lookup, fit with your harness, upgrading from v3, trimmed FAQ (287 → 242 lines)
+  - dropped the v3 demo gif reference and the "modes: 4" badge; `asset/kermit_demo_1.gif` stays on disk
+- `llms.txt`: describes v4; links only to files that exist; Codex section removed
+- `RELEASES.md`: note that release notes stop at v3.3.0; later changes live in `CHANGELOG.md` and git tags
+
 ### [42] — BREAKING: kermit installs for Claude Code only, from one script
 
 Kermit now has a single way in: the install script, for Claude Code. The npm
