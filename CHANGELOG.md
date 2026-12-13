@@ -4,6 +4,20 @@ All notable changes to this project will be documented here.
 
 ## 2026-12-14
 
+### [45] — BREAKING: release v4.0.0 — kermit is now a lightweight commit style rule
+
+kermit v4 decides only how a commit reads. Every commit gets a plain-English summary
+for people and file-by-file detail for agents, linked to the spec being worked on,
+plus a matching changelog entry. Your own setup decides when to commit and how work
+ships. Set a repo up once with `/kermit --init`; upgrading from v3 means re-running
+the installer, then `--init` in each repo. This completes the v4 plan.
+
+Spec: kermit-v4.0.0 (.nxtup/done/kermit-v4.0.0.md)
+
+- Release: tagged `v4.0.0` in git — versions are recorded as tags from now on (no `package.json`, no new `RELEASES.md` section)
+- Removed in v4: `--pr`, `--release`, `--changelog-sync`, `--changelog-reset`, approval gates, push, Codex support, the npm package, `pref.json` / `state.json`
+- Skill shrank from about 1,000 lines over 13 files to about 280 lines over 3 files
+
 ### [44] — kermit v4 now sets up and runs on its own repo
 
 The new version is installed and kermit's own repo is set up with it, so every
