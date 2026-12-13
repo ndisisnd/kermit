@@ -4,6 +4,17 @@ All notable changes to this project will be documented here.
 
 ## 2026-12-14
 
+### [44] — kermit v4 now sets up and runs on its own repo
+
+The new version is installed and kermit's own repo is set up with it, so every
+commit here follows the v4 style from now on. The old version's settings are
+cleared out. This is phase 5 of the v4 plan.
+
+Spec: kermit-v4.0.0 (.nxtup/in progress/kermit-v4.0.0.md)
+
+- `.gitignore`: removed the `.claude/kermit/pref.json` and `.claude/kermit/state.json` lines — v3 settings no longer exist
+- Outside git: installed v4 to `~/.claude/skills/kermit` (matches the repo); removed the untracked `.claude/kermit/`; the standing instruction went into the private `CLAUDE.local.md` instead of a new `CLAUDE.md`, by choice
+
 ### [43] — The docs now describe kermit as a commit style rule
 
 The README and the agent-facing summary now explain what kermit v4 does, how to
