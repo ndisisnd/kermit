@@ -2,6 +2,92 @@
 
 All notable changes to this project will be documented here.
 
+## 2026-12-14
+
+### [45] — BREAKING: release v4.0.0 — kermit is now a lightweight commit style rule
+
+kermit v4 decides only how a commit reads. Every commit gets a plain-English summary
+for people and file-by-file detail for agents, linked to the spec being worked on,
+plus a matching changelog entry. Your own setup decides when to commit and how work
+ships. Set a repo up once with `/kermit --init`; upgrading from v3 means re-running
+the installer, then `--init` in each repo. This completes the v4 plan.
+
+Spec: kermit-v4.0.0 (.nxtup/done/kermit-v4.0.0.md)
+
+- Release: tagged `v4.0.0` in git — versions are recorded as tags from now on (no `package.json`, no new `RELEASES.md` section)
+- Removed in v4: `--pr`, `--release`, `--changelog-sync`, `--changelog-reset`, approval gates, push, Codex support, the npm package, `pref.json` / `state.json`
+- Skill shrank from about 1,000 lines over 13 files to about 280 lines over 3 files
+
+### [44] — kermit v4 now sets up and runs on its own repo
+
+The new version is installed and kermit's own repo is set up with it, so every
+commit here follows the v4 style from now on. The old version's settings are
+cleared out. This is phase 5 of the v4 plan.
+
+Spec: kermit-v4.0.0 (.nxtup/in progress/kermit-v4.0.0.md)
+
+- `.gitignore`: removed the `.claude/kermit/pref.json` and `.claude/kermit/state.json` lines — v3 settings no longer exist
+- Outside git: installed v4 to `~/.claude/skills/kermit` (matches the repo); removed the untracked `.claude/kermit/`; the standing instruction went into the private `CLAUDE.local.md` instead of a new `CLAUDE.md`, by choice
+
+### [43] — The docs now describe kermit as a commit style rule
+
+The README and the agent-facing summary now explain what kermit v4 does, how to
+set it up, what a commit looks like and how to upgrade from v3, without the removed
+features. The old release notes stay as history. This is phase 4 of the v4 plan.
+
+Spec: kermit-v4.0.0 (.nxtup/in progress/kermit-v4.0.0.md)
+
+- `README.md`: rewritten for v4 — what and why, install, `--init`, one example commit and changelog entry with a `Spec:` line, spec lookup, fit with your harness, upgrading from v3, trimmed FAQ (287 → 242 lines)
+  - dropped the v3 demo gif reference and the "modes: 4" badge; `asset/kermit_demo_1.gif` stays on disk
+- `llms.txt`: describes v4; links only to files that exist; Codex section removed
+- `RELEASES.md`: note that release notes stop at v3.3.0; later changes live in `CHANGELOG.md` and git tags
+
+### [42] — BREAKING: kermit installs for Claude Code only, from one script
+
+Kermit now has a single way in: the install script, for Claude Code. The npm
+package, the Codex support files and the leftover settings and hooks from the old
+version are gone, so there is less to keep in step. This is phase 3 of the v4 plan.
+
+Spec: kermit-v4.0.0 (.nxtup/in progress/kermit-v4.0.0.md)
+
+- `install.sh`: Claude Code only — `--codex` / `--all`, `AGENTS_FILES` and the `pref.json` / `state.json` template fetches removed; closing message describes v4 and the upgrade path
+- `bin/kermit.js`, `package.json`: removed — npm package dropped
+- `skills/kermit/agents/`: removed — Codex adapter files
+- `skills/kermit/pref.json`, `skills/kermit/state.json`: removed — settings and counter templates
+- `.claude/settings.json`: removed — only held the old `commit_cl_cache` changelog hooks
+- `.github/workflows/ci.yml`: dropped the npm-files and Codex-adapter checks; `package.json` and `bin/**` removed from the trigger paths
+- `skills/kermit/SKILL.md`, `skills/kermit/refs/template-commit.md`: breaking-change footer is now `BREAKING-CHANGE:` — a space in the name stopped git reading the `Spec:` trailer
+- `.gitignore`: ignore `.nxtup/` plan files
+
+### [41] — Set up kermit in one step, with no questions
+
+Running kermit's setup now does everything in one pass without asking anything:
+it creates the changelog, adds a standing "every commit follows kermit" rule to the
+project's instructions file, and clears out leftovers from the old version. This is
+phase 2 of the v4 plan.
+
+Spec: kermit-v4.0.0 (.nxtup/in progress/kermit-v4.0.0.md)
+
+- `skills/kermit/refs/protocol-init.md`: rewritten — no questions and no commit; creates `CHANGELOG.md` if absent
+  - adds the `<!-- kermit -->` standing-instruction block to `CLAUDE.md` (created if absent) and to `AGENTS.md` only if it exists; refreshes the block in place on re-run
+  - removes v3 leftovers: `.claude/kermit/` and `.codex/kermit/`, their `.gitignore` lines, and `kermit-merge-guard.sh` / `commit_cl_cache` hooks in `.claude/settings*.json`
+  - safe to re-run: reports "nothing to do" when already set up
+
+### [40] — BREAKING: kermit becomes a commit style rule, not a commit tool
+
+Kermit now only decides how a commit reads: a plain-English summary for people,
+file-by-file detail for agents, linked to the spec being worked on. This is phase 1
+of the v4 plan; the old approval questions, pushing, pull-request and release modes
+are gone.
+
+Spec: kermit-v4.0.0 (.nxtup/in progress/kermit-v4.0.0.md)
+
+- `skills/kermit/SKILL.md`: rewritten as a style rule — bare `/kermit` commits staged changes and never pushes or asks; `--init` is the only flag; triggers on any commit
+- `skills/kermit/refs/template-commit.md`: new — two-layer template for commit and changelog, spec lookup order, `Spec:` trailer, exemplars
+- `skills/kermit/refs/`: removed `changelog-protocol.md`, `protocol-commit.md`, `protocol-pr.md`, `protocol-release.md`, `protocol-changelog-sync.md`, `protocol-subagent.md`, `template-release.md`, `changelog-reset.md`
+- `install.sh`: `REFS` list is now `protocol-init.md` and `template-commit.md`
+- Follow-up: `agents/`, `pref.json`, `state.json` and the Codex install options still ship until phase 3
+
 ## 2026-10-17
 
 ### [39] — Release reminder on merge to main retired; `--init` cleans up the old hook
